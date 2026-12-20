@@ -306,7 +306,14 @@ export interface PublicConsultation {
   closeDate?: string;
   commentCount: number;
   /** The project/methodology the consultation is attached to, when resolvable. */
-  entity?: { kind: "project" | "methodology"; id: string; code?: string; name?: string };
+  entity?: {
+    kind: "project" | "methodology";
+    id: string;
+    code?: string;
+    name?: string;
+    /** Whether it has a public page to link to. */
+    available: boolean;
+  };
 }
 
 export interface PaginatedResponse<T> {
@@ -858,6 +865,7 @@ interface RawConsultationEntity {
   id?: string;
   code?: string;
   name?: string;
+  available?: boolean;
 }
 
 export function mapConsultation(raw: Record<string, unknown>): PublicConsultation {
@@ -882,6 +890,7 @@ export function mapConsultation(raw: Record<string, unknown>): PublicConsultatio
           id: r.entity.id,
           code: r.entity.code,
           name: r.entity.name,
+          available: r.entity.available !== false,
         }
       : undefined;
 

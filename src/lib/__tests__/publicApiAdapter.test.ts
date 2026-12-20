@@ -471,6 +471,7 @@ describe("mapConsultation", () => {
       id: "p1",
       code: "GL-PRJ-0001",
       name: "Projeto X",
+      available: true,
     });
   });
 

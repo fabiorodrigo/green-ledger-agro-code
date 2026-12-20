@@ -65,7 +65,7 @@ const Consultas = () => {
 
   // Resolve the public site route for a consultation's attached entity, when present.
   const entityHref = (entity: NonNullable<(typeof consultas)[number]["entity"]>): string | null => {
-    if (!entity.code) return null;
+    if (!entity.code || !entity.available) return null;
     if (entity.kind === "project") return `/projetos/${entity.code}`;
     if (entity.kind === "methodology") return `/metodologias/${entity.code}`;
     return null;
