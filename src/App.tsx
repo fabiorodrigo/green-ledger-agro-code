@@ -19,7 +19,6 @@ import Documentation from "./pages/Documentation";
 import Contact from "./pages/Contact";
 import Projetos from "./pages/Projetos";
 import ProjectDetail from "./pages/ProjectDetail";
-import Comunicados from "./pages/Comunicados";
 import Consultas from "./pages/Consultas";
 import Tarifas from "./pages/Tarifas";
 import Plataforma from "./pages/Plataforma";
@@ -53,7 +52,6 @@ const App = () => (
               <Route path="/contato" element={<Contact />} />
               <Route path="/projetos" element={<Projetos />} />
               <Route path="/projetos/:code" element={<ProjectDetail />} />
-              <Route path="/comunicados" element={<Comunicados />} />
               <Route path="/consultas" element={<Consultas />} />
               <Route path="/tarifas" element={<Tarifas />} />
               <Route path="/plataforma" element={<Plataforma />} />
