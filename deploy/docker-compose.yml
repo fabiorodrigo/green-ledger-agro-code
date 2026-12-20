@@ -1,0 +1,27 @@
+# Public site on the VPS. A stack of its own, with no secret, volume or
+# published port: the platform's Nginx is the only way in.
+name: gl-site
+services:
+  site:
+    image: gl-site:latest
+    container_name: gl-site
+    restart: always
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 64m
+    pids_limit: 64
+    networks: [edge]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+networks:
+  edge:
+    external: true
+    name: greenledger_gl-external

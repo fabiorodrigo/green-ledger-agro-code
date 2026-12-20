@@ -74,7 +74,7 @@ const Contact = () => {
                 <div className="mt-10 p-6 gradient-card rounded-xl border border-border shadow-card">
                   <h3 className="font-heading font-semibold text-primary mb-2">{d.portalTitle}</h3>
                   <p className="text-sm text-muted-foreground mb-4">{d.portalDesc}</p>
-                  <a href="https://app.greenledger.com" target="_blank" rel="noopener noreferrer">
+                  <a href="https://plataforma.greenledger.eco.br" target="_blank" rel="noopener noreferrer">
                     <Button variant="outline" size="sm" className="border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground">{d.portalBtn}</Button>
                   </a>
                 </div>

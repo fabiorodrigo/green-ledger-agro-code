@@ -23,18 +23,9 @@ const i18n = {
       { title: "API para Desenvolvedores", desc: "API RESTful documentada para integração com sistemas de terceiros, ERPs e plataformas de sustentabilidade corporativa." },
       { title: "Automação de Workflow", desc: "Notificações automáticas, lembretes de prazos, fluxos de aprovação e geração automatizada de relatórios padronizados." },
     ],
-    roadTitle: "Roadmap",
-    roadDesc: "Evolução planejada da plataforma para 2026.",
-    roadmap: [
-      { quarter: "Q1 2026", items: ["Lançamento do Registro Público v1.0", "Dashboard de Monitoramento para desenvolvedores", "Portal de submissão digital de DCPs"] },
-      { quarter: "Q2 2026", items: ["Integração com marketplace CBL Markets", "API pública v1.0 para consultas", "Sistema de notificações automáticas"] },
-      { quarter: "Q3 2026", items: ["App mobile para monitoramento de campo", "Integração com sensoriamento remoto", "Módulo de relatórios automáticos"] },
-      { quarter: "Q4 2026", items: ["Marketplace próprio para créditos Green Ledger", "Rastreabilidade blockchain (piloto)", "Painel de impacto para compradores"] },
-    ],
     ctaTitle: "Quer acesso antecipado?",
     ctaDesc: "Entre em contato para participar do programa de acesso antecipado à plataforma Green Ledger.",
     ctaBtn: "Solicitar Acesso",
-    placeholder: "* Conteúdo placeholder — funcionalidades e roadmap serão atualizados.",
   },
   en: {
     seoTitle: "Green Ledger Platform",
@@ -51,18 +42,9 @@ const i18n = {
       { title: "Developer API", desc: "Documented RESTful API for integration with third-party systems, ERPs and corporate sustainability platforms." },
       { title: "Workflow Automation", desc: "Automatic notifications, deadline reminders, approval flows and automated standardized report generation." },
     ],
-    roadTitle: "Roadmap",
-    roadDesc: "Planned platform evolution for 2026.",
-    roadmap: [
-      { quarter: "Q1 2026", items: ["Public Registry v1.0 launch", "Monitoring Dashboard for developers", "Digital PDD submission portal"] },
-      { quarter: "Q2 2026", items: ["CBL Markets marketplace integration", "Public API v1.0 for queries", "Automatic notification system"] },
-      { quarter: "Q3 2026", items: ["Mobile app for field monitoring", "Remote sensing integration", "Automated report module"] },
-      { quarter: "Q4 2026", items: ["Own marketplace for Green Ledger credits", "Blockchain traceability (pilot)", "Buyer impact dashboard"] },
-    ],
     ctaTitle: "Want early access?",
     ctaDesc: "Contact us to join the early access program for Green Ledger's platform.",
     ctaBtn: "Request Access",
-    placeholder: "* Placeholder content — features and roadmap will be updated.",
   },
   es: {
     seoTitle: "Plataforma Green Ledger",
@@ -79,18 +61,9 @@ const i18n = {
       { title: "API para Desarrolladores", desc: "API RESTful documentada para integración con sistemas de terceros, ERPs y plataformas de sostenibilidad corporativa." },
       { title: "Automatización de Flujos", desc: "Notificaciones automáticas, recordatorios de plazos, flujos de aprobación y generación automatizada de informes estandarizados." },
     ],
-    roadTitle: "Roadmap",
-    roadDesc: "Evolución planificada de la plataforma para 2026.",
-    roadmap: [
-      { quarter: "Q1 2026", items: ["Lanzamiento del Registro Público v1.0", "Dashboard de Monitoreo para desarrolladores", "Portal de envío digital de DCPs"] },
-      { quarter: "Q2 2026", items: ["Integración con marketplace CBL Markets", "API pública v1.0 para consultas", "Sistema de notificaciones automáticas"] },
-      { quarter: "Q3 2026", items: ["App móvil para monitoreo de campo", "Integración con teledetección", "Módulo de informes automáticos"] },
-      { quarter: "Q4 2026", items: ["Marketplace propio para créditos Green Ledger", "Trazabilidad blockchain (piloto)", "Panel de impacto para compradores"] },
-    ],
     ctaTitle: "¿Desea acceso anticipado?",
     ctaDesc: "Contáctenos para participar del programa de acceso anticipado a la plataforma Green Ledger.",
     ctaBtn: "Solicitar Acceso",
-    placeholder: "* Contenido placeholder — funcionalidades y roadmap serán actualizados.",
   },
 };
 
@@ -133,32 +106,6 @@ const Plataforma = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-muted/20">
-        <div className="container max-w-4xl">
-          <AnimatedSection>
-            <h2 className="font-heading text-3xl font-bold text-primary mb-4 text-center">{d.roadTitle}</h2>
-            <p className="text-muted-foreground text-center max-w-xl mx-auto mb-12">{d.roadDesc}</p>
-          </AnimatedSection>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {d.roadmap.map((r, i) => (
-              <AnimatedSection key={r.quarter} delay={i * 0.08}>
-                <div className="border border-border rounded-xl p-6 bg-card">
-                  <span className="font-heading font-bold text-secondary text-sm">{r.quarter}</span>
-                  <ul className="mt-3 space-y-2">
-                    {r.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                        <span className="w-1.5 h-1.5 rounded-full bg-secondary mt-2 shrink-0" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="py-16">
         <div className="container text-center">
           <AnimatedSection>
@@ -170,7 +117,6 @@ const Plataforma = () => {
           </AnimatedSection>
         </div>
       </section>
-      <p className="text-xs text-muted-foreground italic text-center py-8">{d.placeholder}</p>
     </div>
   );
 };

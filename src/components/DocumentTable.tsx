@@ -8,6 +8,7 @@ interface Props {
 }
 
 const statusLabel = {
+  pending: { pt: "Em preparação", en: "In preparation", es: "En preparación" },
   active: { pt: "Ativo", en: "Active", es: "Activo" },
   archived: { pt: "Arquivado", en: "Archived", es: "Archivado" },
 };
@@ -30,7 +31,9 @@ const DocumentTable = ({ documents, lang }: Props) => (
         </tr>
       </thead>
       <tbody>
-        {documents.map((doc) => (
+        {documents.map((doc) => {
+          const status = doc.linkPt || doc.linkEn ? doc.status : "pending";
+          return (
           <tr key={doc.id} className="border-t border-border hover:bg-muted/20 transition-colors">
             <td className="px-4 py-3 font-mono text-xs text-muted-foreground whitespace-nowrap">{doc.id}</td>
             <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{doc.version}</td>
@@ -39,13 +42,13 @@ const DocumentTable = ({ documents, lang }: Props) => (
               <Badge
                 variant="outline"
                 className={
-                  doc.status === "active"
+                  status === "active"
                     ? "border-secondary/40 text-secondary bg-secondary/5 gap-1"
                     : "border-muted-foreground/40 text-muted-foreground"
                 }
               >
-                {doc.status === "active" && <CheckCircle className="w-3 h-3" />}
-                {statusLabel[doc.status][lang]}
+                {status === "active" && <CheckCircle className="w-3 h-3" />}
+                {statusLabel[status][lang]}
               </Badge>
             </td>
             <td className="px-4 py-3 text-center">
@@ -93,7 +96,8 @@ const DocumentTable = ({ documents, lang }: Props) => (
               )}
             </td>
           </tr>
-        ))}
+          );
+        })}
       </tbody>
     </table>
   </div>
