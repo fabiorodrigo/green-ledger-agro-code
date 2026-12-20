@@ -206,11 +206,13 @@ export function usePublicMethodologies(params?: {
 const mapMethodologyDetailWithFiles = (raw: Record<string, unknown>) =>
   mapMethodologyDetail(raw, API_BASE);
 
-/** Fetch a single methodology by id. */
-export function usePublicMethodology(
-  id: string | null,
+/** Fetch a methodology, published or under public consultation, by its code. */
+export function usePublicMethodologyByCode(
+  code: string | null,
 ): FetchState<PublicMethodologyDetail> {
-  const url = id ? `${API_BASE}/public/methodologies/${id}` : null;
+  const url = code
+    ? `${API_BASE}/public/methodologies/by-code/${encodeURIComponent(code)}`
+    : null;
   const raw = useFetch<Record<string, unknown>>(url);
   return useMapped(raw, mapMethodologyDetailWithFiles);
 }

@@ -8,7 +8,7 @@ import ConsultationForm from "@/components/ConsultationForm";
 import SEOHead from "@/components/SEOHead";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getSectorLabel, getActivityTypeLabel, getSolutionLabel, SDG_LABELS } from "@/constants/methodologyLabels";
-import { usePublicMethodologies, usePublicMethodology } from "@/hooks/usePublicAPI";
+import { usePublicMethodologyByCode } from "@/hooks/usePublicAPI";
 
 const whyChoose = [
   {
@@ -45,30 +45,8 @@ const MethodologyDetail = () => {
   const { locale, tr } = useLanguage();
   const lang = locale as "pt" | "en" | "es";
 
-  // The route slug is the methodology *code* (e.g. "met001"). The platform has
-  // no by-code methodology endpoint (only projects do), so we resolve in two
-  // steps via the mapped hooks:
-  //   1. search the (paginated) list by code to find the matching summary,
-  //   2. fetch the full detail by its id.
-  const { data: list, loading: listLoading, error: listError } =
-    usePublicMethodologies({ search: slug, limit: 50 });
-
-  const summary = list?.data.find(
-    (item) => item.code.toLowerCase() === slug?.toLowerCase(),
-  );
-
-  const { data: m, loading: detailLoading, error: detailError } =
-    usePublicMethodology(summary?.id ?? null);
-
-  // Loading while the list is still resolving, or while we have a matched
-  // summary whose detail is still in flight.
-  const loading = listLoading || (!!summary && detailLoading);
-  // Error if either request failed, or the list resolved with no code match
-  // (genuine 404 — the methodology does not exist / is not published).
-  const error =
-    !!listError ||
-    !!detailError ||
-    (!listLoading && !!list && !summary);
+  // The route slug is the methodology code (e.g. "DC.MET.001").
+  const { data: m, loading, error } = usePublicMethodologyByCode(slug ?? null);
 
   if (loading) {
     return (
@@ -92,6 +70,8 @@ const MethodologyDetail = () => {
       </div>
     );
   }
+
+  const inConsultation = m.status === "PUBLIC_CONSULTATION";
 
   // API-backed methodology content only has PT/EN variants; Spanish falls back
   // to EN (rule: do not invent ES API data). Use `locale === "en"` selection.
@@ -233,6 +213,11 @@ const MethodologyDetail = () => {
           <p className="text-xl md:text-2xl text-accent font-heading font-semibold mb-6">{title}</p>
 
           <div className="flex items-center gap-3 flex-wrap">
+            {inConsultation && (
+              <span className="text-xs px-3 py-1.5 bg-accent text-accent-foreground rounded-full font-semibold">
+                {tr("Em consulta pública", "Under public consultation", "En consulta pública")}
+              </span>
+            )}
             {m.solutionType && (
               <span className="inline-flex items-center gap-2 text-xs px-3 py-1.5 bg-primary-foreground/10 rounded-full border border-primary-foreground/20">
                 {getSolutionLabel(m.solutionType, lang)}
@@ -271,8 +256,8 @@ const MethodologyDetail = () => {
         </section>
       )}
 
-      {/* Why Choose */}
-      <section className="py-16 md:py-24">
+      {/* Why Choose: not for a methodology that is still to be approved */}
+      {!inConsultation && <section className="py-16 md:py-24">
         <div className="container max-w-5xl">
           <AnimatedSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary mb-4 text-center">
@@ -305,7 +290,7 @@ const MethodologyDetail = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Eligibility */}
       {eligibilityItems.length > 0 && (
@@ -580,8 +565,8 @@ const MethodologyDetail = () => {
         </section>
       )}
 
-      {/* CTA */}
-      <section className="py-16 md:py-24 bg-muted/30">
+      {/* CTA: only an approved methodology can be used in a project */}
+      {!inConsultation && <section className="py-16 md:py-24 bg-muted/30">
         <div className="container max-w-4xl text-center">
           <AnimatedSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary mb-4">
@@ -613,7 +598,7 @@ const MethodologyDetail = () => {
             </div>
           </AnimatedSection>
         </div>
-      </section>
+      </section>}
     </div>
   );
 };
