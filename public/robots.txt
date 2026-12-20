@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://greenledger.com/sitemap.xml
+Sitemap: https://greenledger.eco.br/sitemap.xml

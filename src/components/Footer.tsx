@@ -76,7 +76,7 @@ const Footer = () => {
               <li><Link to="/materiais" className="opacity-80 hover:opacity-100 transition-opacity">{t("nav.materiais")}</Link></li>
               <li><Link to="/consultas" className="opacity-80 hover:opacity-100 transition-opacity">{t("nav.consultas")}</Link></li>
               <li><Link to="/tarifas" className="opacity-80 hover:opacity-100 transition-opacity">{t("nav.tarifas")}</Link></li>
-              <li><a href="https://app.greenledger.com" target="_blank" rel="noopener noreferrer" className="opacity-80 hover:opacity-100 transition-opacity">{t("footer.portal")}</a></li>
+              <li><a href="https://plataforma.greenledger.eco.br" target="_blank" rel="noopener noreferrer" className="opacity-80 hover:opacity-100 transition-opacity">{t("footer.portal")}</a></li>
             </ul>
           </div>
           <div>
