@@ -72,6 +72,15 @@ const MethodologyDetail = () => {
   }
 
   const inConsultation = m.status === "PUBLIC_CONSULTATION";
+  const consultationOpen = m.consultation?.status === "OPEN";
+  const inForce = m.status === "PUBLISHED";
+  // Deprecated and withdrawn methodologies keep their page for reference only.
+  const endedLabel =
+    m.status === "WITHDRAWN"
+      ? tr("Metodologia retirada", "Withdrawn methodology", "Metodología retirada")
+      : m.status === "DEPRECATED"
+        ? tr("Metodologia descontinuada", "Deprecated methodology", "Metodología descontinuada")
+        : null;
 
   // API-backed methodology content only has PT/EN variants; Spanish falls back
   // to EN (rule: do not invent ES API data). Use `locale === "en"` selection.
@@ -218,6 +227,11 @@ const MethodologyDetail = () => {
                 {tr("Em consulta pública", "Under public consultation", "En consulta pública")}
               </span>
             )}
+            {endedLabel && (
+              <span className="text-xs px-3 py-1.5 bg-destructive text-destructive-foreground rounded-full font-semibold">
+                {endedLabel}
+              </span>
+            )}
             {m.solutionType && (
               <span className="inline-flex items-center gap-2 text-xs px-3 py-1.5 bg-primary-foreground/10 rounded-full border border-primary-foreground/20">
                 {getSolutionLabel(m.solutionType, lang)}
@@ -242,6 +256,19 @@ const MethodologyDetail = () => {
         </div>
       </section>
 
+      {endedLabel && (
+        <div role="status" className="border-b border-border bg-muted/50 py-5">
+          <p className="container max-w-4xl text-sm text-primary">
+            <strong>{endedLabel}.</strong>{" "}
+            {tr(
+              "Esta página é mantida apenas para consulta. Novos projetos não podem usar esta metodologia.",
+              "This page is kept for reference only. New projects cannot use this methodology.",
+              "Esta página se mantiene solo como referencia. Los nuevos proyectos no pueden utilizar esta metodología.",
+            )}
+          </p>
+        </div>
+      )}
+
       {/* Overview */}
       {description && (
         <section className="py-16 md:py-20 border-b border-border">
@@ -256,8 +283,8 @@ const MethodologyDetail = () => {
         </section>
       )}
 
-      {/* Why Choose: not for a methodology that is still to be approved */}
-      {!inConsultation && <section className="py-16 md:py-24">
+      {/* Why Choose: only for a methodology in force */}
+      {inForce && <section className="py-16 md:py-24">
         <div className="container max-w-5xl">
           <AnimatedSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary mb-4 text-center">
@@ -546,18 +573,26 @@ const MethodologyDetail = () => {
           <div className="container max-w-4xl">
             <AnimatedSection>
               <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary mb-2 text-center">
-                {tr(
-                  "Compartilhe suas Preocupações ou Sugestões",
-                  "Share your Concerns or Suggestions",
-                  "Comparta sus Inquietudes o Sugerencias",
-                )}
+                {consultationOpen
+                  ? tr(
+                      "Compartilhe suas Preocupações ou Sugestões",
+                      "Share your Concerns or Suggestions",
+                      "Comparta sus Inquietudes o Sugerencias",
+                    )
+                  : tr("Consulta Pública", "Public Consultation", "Consulta Pública")}
               </h2>
               <p className="text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed text-center">
-                {tr(
-                  "Esta metodologia está em consulta pública. Sua contribuição nos ajuda a melhorar continuamente.",
-                  "This methodology is under public consultation. Your contribution helps us improve continuously.",
-                  "Esta metodología está en consulta pública. Su contribución nos ayuda a mejorar continuamente.",
-                )}
+                {consultationOpen
+                  ? tr(
+                      "Esta metodologia está em consulta pública. Sua contribuição nos ajuda a melhorar continuamente.",
+                      "This methodology is under public consultation. Your contribution helps us improve continuously.",
+                      "Esta metodología está en consulta pública. Su contribución nos ayuda a mejorar continuamente.",
+                    )
+                  : tr(
+                      "Esta metodologia já passou por consulta pública.",
+                      "This methodology has already undergone public consultation.",
+                      "Esta metodología ya pasó por consulta pública.",
+                    )}
               </p>
               <ConsultationForm consultation={m.consultation} />
             </AnimatedSection>
@@ -565,8 +600,8 @@ const MethodologyDetail = () => {
         </section>
       )}
 
-      {/* CTA: only an approved methodology can be used in a project */}
-      {!inConsultation && <section className="py-16 md:py-24 bg-muted/30">
+      {/* CTA: only a methodology in force can be used in a project */}
+      {inForce && <section className="py-16 md:py-24 bg-muted/30">
         <div className="container max-w-4xl text-center">
           <AnimatedSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary mb-4">

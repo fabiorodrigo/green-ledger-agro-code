@@ -34,9 +34,9 @@ const statusConfig: Record<ApiStatus, { color: string; icon: typeof Clock }> = {
 };
 
 const ui = {
-  pt: { open: "Consultas Abertas", total: "Total de Consultas", commentLabel: "Comentários Recebidos", all: "Todas", participate: "Participar", opening: "Abertura", closing: "Encerramento", comments: "comentários", loading: "Carregando consultas...", error: "Não foi possível carregar as consultas no momento.", empty: "Nenhuma consulta pública disponível no momento.", seoTitle: "Consultas Públicas", seoDesc: "Participe das consultas públicas da Green Ledger." },
-  en: { open: "Open Consultations", total: "Total Consultations", commentLabel: "Comments Received", all: "All", participate: "Participate", opening: "Opening", closing: "Closing", comments: "comments", loading: "Loading consultations...", error: "Unable to load consultations at this time.", empty: "No public consultations available at this time.", seoTitle: "Public Consultations", seoDesc: "Participate in Green Ledger's public consultations." },
-  es: { open: "Consultas Abiertas", total: "Total de Consultas", commentLabel: "Comentarios Recibidos", all: "Todas", participate: "Participar", opening: "Apertura", closing: "Cierre", comments: "comentarios", loading: "Cargando consultas...", error: "No se pudieron cargar las consultas en este momento.", empty: "No hay consultas públicas disponibles en este momento.", seoTitle: "Consultas Públicas", seoDesc: "Participe en las consultas públicas de Green Ledger." },
+  pt: { open: "Consultas Abertas", total: "Total de Consultas", commentLabel: "Comentários Recebidos", all: "Todas", participate: "Participar", view: "Ver detalhes", opening: "Abertura", closing: "Encerramento", comments: "comentários", loading: "Carregando consultas...", error: "Não foi possível carregar as consultas no momento.", empty: "Nenhuma consulta pública disponível no momento.", seoTitle: "Consultas Públicas", seoDesc: "Participe das consultas públicas da Green Ledger." },
+  en: { open: "Open Consultations", total: "Total Consultations", commentLabel: "Comments Received", all: "All", participate: "Participate", view: "View details", opening: "Opening", closing: "Closing", comments: "comments", loading: "Loading consultations...", error: "Unable to load consultations at this time.", empty: "No public consultations available at this time.", seoTitle: "Public Consultations", seoDesc: "Participate in Green Ledger's public consultations." },
+  es: { open: "Consultas Abiertas", total: "Total de Consultas", commentLabel: "Comentarios Recibidos", all: "Todas", participate: "Participar", view: "Ver detalles", opening: "Apertura", closing: "Cierre", comments: "comentarios", loading: "Cargando consultas...", error: "No se pudieron cargar las consultas en este momento.", empty: "No hay consultas públicas disponibles en este momento.", seoTitle: "Consultas Públicas", seoDesc: "Participe en las consultas públicas de Green Ledger." },
 };
 
 const localeFor: Record<Lang, string> = { pt: "pt-BR", en: "en-GB", es: "es-ES" };
@@ -147,7 +147,7 @@ const Consultas = () => {
                           {href && (
                             <Link to={href}>
                               <Button size="sm" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 gap-1 text-xs">
-                                {u.participate} <ArrowRight className="w-3 h-3" />
+                                {status === "OPEN" ? u.participate : u.view} <ArrowRight className="w-3 h-3" />
                               </Button>
                             </Link>
                           )}
