@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import {
-  ArrowLeft, ArrowRight, FileText, CheckCircle2, Shield, Target, Layers,
+  ArrowLeft, ArrowRight, Download, Eye, FileText, CheckCircle2, Shield, Target, Layers,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -105,7 +105,10 @@ const MethodologyDetail = () => {
   const safeguards = locale === "en" ? (m.safeguardsEn ?? m.safeguardsPt) : m.safeguardsPt;
 
   const eligibilityItems = eligibility
-    ? eligibility.split(". ").filter(Boolean).map((s) => s.replace(/\.$/, ""))
+    ? eligibility
+        .split(eligibility.trim().includes("\n") ? /\n+/ : ". ")
+        .map((s) => s.trim().replace(/\.$/, ""))
+        .filter(Boolean)
     : [];
 
   const processSteps = [
@@ -372,7 +375,7 @@ const MethodologyDetail = () => {
       )}
 
       {/* Process Steps */}
-      {processSteps.length > 0 && (
+      {(processSteps.length > 0 || m.applicationProcessPt) && (
         <section className={`py-16 md:py-24 ${m.sdgGoals && m.sdgGoals.length > 0 ? "bg-muted/30" : ""}`}>
           <div className="container max-w-4xl">
             <AnimatedSection>
@@ -387,6 +390,14 @@ const MethodologyDetail = () => {
                 )}
               </p>
             </AnimatedSection>
+
+            {m.applicationProcessPt && (
+              <AnimatedSection>
+                <p className="text-muted-foreground leading-relaxed whitespace-pre-line mb-10">
+                  {m.applicationProcessPt}
+                </p>
+              </AnimatedSection>
+            )}
 
             <div className="space-y-10">
               {processSteps.map((step, i) => (
@@ -443,6 +454,49 @@ const MethodologyDetail = () => {
         </section>
       )}
 
+      {/* Main document */}
+      {m.document && (
+        <section className="py-16 md:py-24 bg-muted/30">
+          <div className="container max-w-4xl">
+            <AnimatedSection>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary mb-6">
+                {tr("Documentação Essencial", "Essential Documentation", "Documentación Esencial")}: {m.code}
+              </h2>
+              <div className="bg-card border border-border rounded-xl p-8">
+                <div className="flex items-start gap-4">
+                  <FileText className="w-6 h-6 text-secondary shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <h3 className="font-heading font-semibold text-lg text-primary">
+                      {m.code} – {title}
+                      {m.currentVersion && `, v${m.currentVersion.versionNumber}`}
+                    </h3>
+                    <p className="text-muted-foreground text-sm mt-1 break-all">{m.document.title}</p>
+                    {m.developerOrganization.name && (
+                      <p className="text-muted-foreground text-sm mt-3">
+                        <strong>{tr("Desenvolvida por", "Developed by", "Desarrollada por")}:</strong>{" "}
+                        {m.developerOrganization.name}
+                      </p>
+                    )}
+                    <div className="flex flex-wrap gap-3 mt-5">
+                      <Button asChild variant="outline" className="gap-2">
+                        <a href={m.document.viewUrl} target="_blank" rel="noopener noreferrer">
+                          <Eye className="w-4 h-4" /> {tr("Visualizar", "View", "Ver")}
+                        </a>
+                      </Button>
+                      <Button asChild variant="outline" className="gap-2">
+                        <a href={m.document.downloadUrl}>
+                          <Download className="w-4 h-4" /> {tr("Baixar", "Download", "Descargar")}
+                        </a>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+        </section>
+      )}
+
       {/* Version History */}
       {m.versions && m.versions.length > 0 && (
         <section className="py-16 md:py-24">
@@ -470,12 +524,10 @@ const MethodologyDetail = () => {
                     <div className="flex-1">
                       <p className="font-semibold text-primary text-sm">
                         {tr("Versão", "Version", "Versión")} v{ver.versionNumber}
-                        {" · "}
-                        <span className="text-muted-foreground font-normal text-xs">{ver.revisionType}</span>
                       </p>
                       {ver.publishedAt && (
                         <p className="text-muted-foreground text-xs">
-                          {tr("Publicada em", "Published", "Publicada en")} {new Date(ver.publishedAt).getFullYear()}
+                          {tr("Publicada em", "Published", "Publicada en")} {new Date(ver.publishedAt).toLocaleDateString(locale === "en" ? "en-US" : "pt-BR")}
                         </p>
                       )}
                     </div>

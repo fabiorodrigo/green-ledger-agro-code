@@ -330,7 +330,7 @@ describe("mapMethodologyDetail", () => {
       createdAt: "2025-01-01",
       developer: { _id: "u1", name: "Fulano", organizationName: "Org Verde" },
     };
-    const m = mapMethodologyDetail(raw);
+    const m = mapMethodologyDetail(raw, "https://api");
 
     // inherited field maps
     expect(m.descriptionPt).toBe("Metodologia de reflorestamento");
@@ -348,6 +348,33 @@ describe("mapMethodologyDetail", () => {
     expect(m.consultation).toBeNull();
   });
 
+  it("maps criteria, process, main document and versions", () => {
+    const m = mapMethodologyDetail(
+      {
+        _id: "m1",
+        applicability: "Criterio A",
+        applicationProcess: "Passo 1",
+        documents: [{ _id: "d2", originalName: "metodologia.pdf" }],
+        versions: [
+          { _id: "m0", version: "1.0", publishedAt: "2025-01-01", documentId: null },
+          { _id: "m1", version: "2.0", publishedAt: "2026-01-01", documentId: "d2" },
+        ],
+      },
+      "https://api",
+    );
+    expect(m.eligibilityPt).toBe("Criterio A");
+    expect(m.applicationProcessPt).toBe("Passo 1");
+    expect(m.document).toEqual({
+      title: "metodologia.pdf",
+      viewUrl: "https://api/public/documents/d2/file",
+      downloadUrl: "https://api/public/documents/d2/file?download=1",
+    });
+    expect(m.versions.map((v) => [v.versionNumber, v.documentUrl])).toEqual([
+      ["1.0", undefined],
+      ["2.0", "https://api/public/documents/d2/file"],
+    ]);
+  });
+
   it("maps embedded consultation when present (C5)", () => {
     const m = mapMethodologyDetail({
       _id: "m2",
@@ -361,7 +388,7 @@ describe("mapMethodologyDetail", () => {
         title: "Consulta Metodologia",
         commentCount: 3,
       },
-    });
+    }, "https://api");
     expect(m.consultation).toEqual({
       id: "k9",
       status: "CLOSED",

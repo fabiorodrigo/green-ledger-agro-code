@@ -203,13 +203,16 @@ export function usePublicMethodologies(params?: {
   return useMapped(raw, (r) => toPaginated(r, mapMethodology));
 }
 
+const mapMethodologyDetailWithFiles = (raw: Record<string, unknown>) =>
+  mapMethodologyDetail(raw, API_BASE);
+
 /** Fetch a single methodology by id. */
 export function usePublicMethodology(
   id: string | null,
 ): FetchState<PublicMethodologyDetail> {
   const url = id ? `${API_BASE}/public/methodologies/${id}` : null;
   const raw = useFetch<Record<string, unknown>>(url);
-  return useMapped(raw, mapMethodologyDetail);
+  return useMapped(raw, mapMethodologyDetailWithFiles);
 }
 
 /**
