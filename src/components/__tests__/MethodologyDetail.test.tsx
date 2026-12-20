@@ -14,8 +14,13 @@ const methodology = {
   consultation: { id: "c1", status: "OPEN", commentCount: 0 },
 };
 
-const renderPage = (status: string) => {
-  const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ...methodology, status }) });
+const renderPage = (status: string, consultationStatus = "OPEN") => {
+  const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({
+      ...methodology,
+      status,
+      consultation: { ...methodology.consultation, status: consultationStatus },
+    }),
+  });
   vi.stubGlobal("fetch", fetchMock);
   // jsdom has no IntersectionObserver, which the entrance animations use.
   vi.stubGlobal(
@@ -54,8 +59,20 @@ describe("MethodologyDetail", () => {
   });
 
   it("invites to use the methodology only once it is published", async () => {
-    renderPage("PUBLISHED");
+    renderPage("PUBLISHED", "CLOSED");
     expect(await screen.findByText("Usar esta Metodologia")).toBeInTheDocument();
+    expect(screen.getByText("Esta metodologia já passou por consulta pública.")).toBeInTheDocument();
+    expect(screen.queryByText(/Esta metodologia está em consulta pública/)).toBeNull();
     expect(screen.queryByText("Em consulta pública")).toBeNull();
+  });
+
+  it.each([
+    ["WITHDRAWN", "Metodologia retirada"],
+    ["DEPRECATED", "Metodologia descontinuada"],
+  ])("warns that a %s methodology cannot be used", async (status, label) => {
+    renderPage(status, "CLOSED");
+    expect(await screen.findByText(label)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Novos projetos não podem usar");
+    expect(screen.queryByText("Usar esta Metodologia")).toBeNull();
   });
 });
