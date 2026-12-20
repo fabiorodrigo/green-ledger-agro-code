@@ -29,7 +29,7 @@ const faqsPt = [
   { q: "Quem pode registrar um projeto na Green Ledger?", a: "Desenvolvedores de projetos, empresas, cooperativas e organizações que implementem atividades de redução ou remoção de emissões de GEE em qualquer setor elegível, desde que atendam aos critérios de adicionalidade e elegibilidade das metodologias aplicáveis." },
   { q: "Quanto tempo leva o processo de certificação?", a: "O prazo varia conforme a complexidade do projeto e a disponibilidade de dados de baseline. Tipicamente, o ciclo completo — do registro à emissão dos primeiros créditos — leva entre 6 e 12 meses." },
   { q: "Como a Green Ledger garante a integridade dos créditos?", a: "Por meio de governança técnica independente, processos de validação e verificação por organismos credenciados, mecanismos de buffer contra reversões, consulta pública de metodologias e alinhamento com os Core Carbon Principles do ICVCM." },
-  { q: "As metodologias da Green Ledger são públicas?", a: "Sim. Todas as metodologias aprovadas são publicadas em acesso aberto e passam por revisão por pares e consulta pública de 60 dias antes da aprovação pelo comitê técnico competente." },
+  { q: "As metodologias da Green Ledger são públicas?", a: "Sim. Todas as metodologias aprovadas são publicadas em acesso aberto e passam por revisão por pares e consulta pública de 30 dias antes da aprovação pelo comitê técnico competente." },
 ];
 
 const faqsEn = [
@@ -37,7 +37,7 @@ const faqsEn = [
   { q: "Who can register a project at Green Ledger?", a: "Project developers, companies, cooperatives and organizations implementing GHG emission reduction or removal activities in any eligible sector, provided they meet the additionality and eligibility criteria of applicable methodologies." },
   { q: "How long does the certification process take?", a: "The timeline varies depending on project complexity and baseline data availability. Typically, the full cycle — from registration to first credit issuance — takes 6 to 12 months." },
   { q: "How does Green Ledger ensure credit integrity?", a: "Through independent technical governance, validation and verification by accredited bodies, buffer mechanisms against reversals, public methodology consultations and alignment with ICVCM Core Carbon Principles." },
-  { q: "Are Green Ledger's methodologies public?", a: "Yes. All approved methodologies are published openly and undergo peer review and a 60-day public consultation before approval by the competent technical committee." },
+  { q: "Are Green Ledger's methodologies public?", a: "Yes. All approved methodologies are published openly and undergo peer review and a 30-day public consultation before approval by the competent technical committee." },
 ];
 
 const faqsEs = [
@@ -45,7 +45,7 @@ const faqsEs = [
   { q: "¿Quién puede registrar un proyecto en Green Ledger?", a: "Desarrolladores de proyectos, empresas, cooperativas y organizaciones que implementen actividades de reducción o remoción de emisiones de GEI en cualquier sector elegible, siempre que cumplan los criterios de adicionalidad y elegibilidad de las metodologías aplicables." },
   { q: "¿Cuánto tarda el proceso de certificación?", a: "El plazo varía según la complejidad del proyecto y la disponibilidad de datos de línea base. Normalmente, el ciclo completo — del registro a la emisión de los primeros créditos — toma entre 6 y 12 meses." },
   { q: "¿Cómo garantiza Green Ledger la integridad de los créditos?", a: "Mediante una gobernanza técnica independiente, procesos de validación y verificación por organismos acreditados, mecanismos de buffer contra reversiones, consulta pública de metodologías y alineación con los Core Carbon Principles del ICVCM." },
-  { q: "¿Las metodologías de Green Ledger son públicas?", a: "Sí. Todas las metodologías aprobadas se publican en acceso abierto y pasan por revisión por pares y una consulta pública de 60 días antes de su aprobación por el comité técnico competente." },
+  { q: "¿Las metodologías de Green Ledger son públicas?", a: "Sí. Todas las metodologías aprobadas se publican en acceso abierto y pasan por revisión por pares y una consulta pública de 30 días antes de su aprobación por el comité técnico competente." },
 ];
 
 const Index = () => {

@@ -29,7 +29,7 @@ const comunicados: Comunicado[] = [
     date: "2026-01-20", category: "Consulta Pública",
     title: { pt: "Consulta pública aberta: Metodologia GL-SC-003", en: "Public consultation open: GL-SC-003 Methodology", es: "Consulta pública abierta: Metodología GL-SC-003" },
     summary: { pt: "Convidamos stakeholders a participar da revisão da nova metodologia para pastagens regenerativas.", en: "We invite stakeholders to participate in the review of the new regenerative pastures methodology.", es: "Invitamos a los stakeholders a participar en la revisión de la nueva metodología para pasturas regenerativas." },
-    content: { pt: "A consulta estará aberta por 60 dias. Comentários podem ser enviados pelo portal ou por e-mail.", en: "The consultation will be open for 60 days. Comments can be submitted via the portal or by email.", es: "La consulta estará abierta por 60 días. Los comentarios pueden enviarse por el portal o por correo electrónico." },
+    content: { pt: "A consulta estará aberta por 30 dias. Comentários podem ser enviados pelo portal ou por e-mail.", en: "The consultation will be open for 30 days. Comments can be submitted via the portal or by email.", es: "La consulta estará abierta por 30 días. Los comentarios pueden enviarse por el portal o por correo electrónico." },
   },
   {
     date: "2025-12-10", category: "VVBs",
