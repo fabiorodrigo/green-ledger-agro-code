@@ -8,7 +8,7 @@ interface Props {
 }
 
 const BASE_URL = "https://greenledger.eco.br";
-const OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/37Xi2yzwDVQgVIkNFfgejmDYhQj1/social-images/social-1771603049970-Logo_Cor_-_Horizontal.webp";
+const OG_IMAGE = "https://greenledger.eco.br/og-image.png";
 
 const SEOHead = ({ title, description, path = "/", type = "website" }: Props) => {
   useEffect(() => {
