@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --legacy-peer-deps --no-audit --no-fund
 COPY . .
-# Same origin: deploy/novo.conf forwards /api/public/ to the platform.
+# Same origin: deploy/site.conf forwards /api/public/ to the platform.
 ENV VITE_API_BASE_URL=/api
 RUN npm run build
 
