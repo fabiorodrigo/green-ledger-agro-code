@@ -15,7 +15,6 @@ const dropdownLinks = [
   { key: "nav.vvbs", to: "/vvbs" },
   { key: "nav.governanca", to: "/governanca" },
   { key: "nav.sobre", to: "/sobre" },
-  { key: "nav.materiais", to: "/materiais" },
   { key: "nav.contato", to: "/contato" },
 ];
 

@@ -3,6 +3,7 @@ export interface ProgramDocument {
   version: string;
   name: { pt: string; en: string; es: string };
   status: "active" | "archived";
+  /** File under public/docs/. Without a link the document shows as "in preparation". */
   linkPt?: string;
   linkEn?: string;
   type?: "pdf" | "template";
@@ -42,8 +43,6 @@ export const commonDocuments: DocumentSection[] = [
         version: "1.0",
         name: { pt: "Definições", en: "Definitions", es: "Definiciones" },
         status: "active",
-        linkPt: "#",
-        linkEn: "#",
         type: "pdf",
       },
     ],
@@ -69,8 +68,6 @@ export const commonDocuments: DocumentSection[] = [
           es: "Procedimiento de Consulta a Stakeholders",
         },
         status: "active",
-        linkPt: "#",
-        linkEn: "#",
         type: "pdf",
       },
       {
@@ -82,8 +79,6 @@ export const commonDocuments: DocumentSection[] = [
           es: "Respuesta a los Comentarios de Consulta Pública",
         },
         status: "active",
-        linkPt: "#",
-        linkEn: "#",
         type: "template",
       },
     ],
@@ -113,8 +108,6 @@ export const certificationProgram: ProgramDetail = {
       es: "Programa de Certificación",
     },
     status: "active",
-    linkPt: "#",
-    linkEn: "#",
     type: "pdf",
   },
   sections: [
@@ -134,8 +127,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Manual de Conformidad Fundiaria y Sellos Green Ledger para Proyectos NBS",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
         {
@@ -147,8 +138,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Directrices Técnicas para Cuantificación de Carbono en Proyectos AFOLU",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
       ],
@@ -169,8 +158,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Herramienta de Análisis de Escala de Proyecto",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
         {
@@ -182,8 +169,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Herramienta de Análisis de las Salvaguardas Socioambientales",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
         {
@@ -195,8 +180,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Herramienta de Demostración de Adicionalidad de Proyecto",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
         {
@@ -208,8 +191,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Herramienta de Análisis del Riesgo de No Permanencia y Mecanismo de Garantía",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
         {
@@ -221,8 +202,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Herramienta de Estructuración de DCP",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
       ],
@@ -243,8 +222,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Declaración de Implementación Voluntaria y Unicidad",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "template",
         },
         {
@@ -256,8 +233,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Declaración de Nominación de Proponente Principal",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "template",
         },
         {
@@ -269,8 +244,6 @@ export const certificationProgram: ProgramDetail = {
             es: "Declaración de Deforestación Cero",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "template",
         },
       ],
@@ -301,8 +274,6 @@ export const methodologiesProgram: ProgramDetail = {
       es: "Programa de Metodologías",
     },
     status: "active",
-    linkPt: "#",
-    linkEn: "#",
     type: "pdf",
   },
   sections: [
@@ -322,8 +293,6 @@ export const methodologiesProgram: ProgramDetail = {
             es: "Herramienta de Estructuración de Metodología",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
         {
@@ -335,8 +304,6 @@ export const methodologiesProgram: ProgramDetail = {
             es: "Herramienta de Análisis de los Criterios de Aceptación de Metodología",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
       ],
@@ -367,8 +334,6 @@ export const assetsProgram: ProgramDetail = {
       es: "Programa de Activos",
     },
     status: "active",
-    linkPt: "#",
-    linkEn: "#",
     type: "pdf",
   },
   sections: [
@@ -388,8 +353,6 @@ export const assetsProgram: ProgramDetail = {
             es: "Política de Integridad de Activos",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
         {
@@ -401,8 +364,6 @@ export const assetsProgram: ProgramDetail = {
             es: "Procedimientos del Registro Green Ledger",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
         {
@@ -414,8 +375,6 @@ export const assetsProgram: ProgramDetail = {
             es: "Proceso de Tokenización",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
         {
@@ -427,8 +386,6 @@ export const assetsProgram: ProgramDetail = {
             es: "Procedimiento para Atestaciones del País Anfitrión",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "pdf",
         },
       ],
@@ -449,8 +406,6 @@ export const assetsProgram: ProgramDetail = {
             es: "Solicitud de Atestación del País Anfitrión",
           },
           status: "active",
-          linkPt: "#",
-          linkEn: "#",
           type: "template",
         },
       ],

@@ -23,26 +23,17 @@ const i18n = {
     subtitle: "Conheça os custos associados aos nossos serviços de certificação.",
     transparencyBadge: "Compromisso com a Transparência",
     transparencyTitle: "Tabela de Tarifas",
-    transparencyDesc: "A Green Ledger é comprometida com a transparência total de seus processos e custos. Nossa tabela de tarifas detalha todos os valores aplicáveis aos serviços de registro, validação, verificação, emissão de créditos e credenciamento de VVBs.",
-    transparencyDesc2: "O documento é atualizado periodicamente e publicado em versões controladas. Consulte abaixo a versão vigente.",
+    transparencyDesc: "A Green Ledger é comprometida com a transparência de seus processos e custos. A tabela detalhará os valores de registro, validação, verificação, emissão de créditos e credenciamento de VVBs.",
+    transparencyDesc2: "A tabela oficial está em preparação e será publicada nesta página. Enquanto isso, solicite um orçamento à nossa equipe.",
     downloadLabel: "Acessar Tabela de Tarifas",
-    docs: [
-      { version: "v1.0", date: "Março/2026", label: "Acessar Tabela de Tarifas em Português (v1.0)", url: "/docs/GL-Tabela-Tarifas-v1.0.pdf" },
-    ] as TariffDoc[],
+    docs: [] as TariffDoc[],
     previousTitle: "Versões Anteriores",
     previousEmpty: "Esta é a primeira versão publicada.",
     faqTitle: "Perguntas Frequentes",
     ctaTitle: "Precisa de um orçamento personalizado?",
     ctaDesc: "Entre em contato com nossa equipe comercial para um orçamento sob medida para o seu projeto.",
     ctaBtn: "Solicitar Orçamento",
-    placeholder: "* Documento placeholder — a tabela de tarifas oficial será publicada em breve.",
-    faqs: [
-      { q: "As tarifas incluem impostos?", a: "Todos os valores apresentados são líquidos. Impostos serão acrescidos conforme legislação vigente." },
-      { q: "Há desconto para projetos comunitários?", a: "Sim. Projetos de comunidades tradicionais ou ONGs podem solicitar redução de até 50% nas taxas de registro e emissão." },
-      { q: "Como funciona o pagamento?", a: "Taxas em reais (BRL) via boleto ou transferência. Para clientes internacionais, wire transfer em USD com câmbio do dia." },
-      { q: "O que está incluído na taxa de registro?", a: "Análise de completude, elegibilidade preliminar, publicação para consulta pública e abertura no sistema." },
-      { q: "Com que frequência as tarifas são atualizadas?", a: "A tabela de tarifas é revisada semestralmente. Alterações são comunicadas com pelo menos 60 dias de antecedência." },
-    ] as FAQ[],
+    faqs: [] as FAQ[],
   },
   en: {
     seoTitle: "Service Fees",
@@ -52,26 +43,17 @@ const i18n = {
     subtitle: "Learn about the costs associated with our certification services.",
     transparencyBadge: "Commitment to Transparency",
     transparencyTitle: "Fee Schedule",
-    transparencyDesc: "Green Ledger is committed to full transparency in its processes and costs. Our fee schedule details all applicable charges for registration, validation, verification, credit issuance and VVB accreditation services.",
-    transparencyDesc2: "The document is updated periodically and published in controlled versions. See the current version below.",
+    transparencyDesc: "Green Ledger is committed to transparency in its processes and costs. The schedule will detail the fees for registration, validation, verification, credit issuance and VVB accreditation.",
+    transparencyDesc2: "The official fee schedule is in preparation and will be published on this page. In the meantime, request a quote from our team.",
     downloadLabel: "Access Fee Schedule",
-    docs: [
-      { version: "v1.0", date: "March/2026", label: "Access Fee Schedule in Portuguese (v1.0)", url: "/docs/GL-Tabela-Tarifas-v1.0.pdf" },
-    ] as TariffDoc[],
+    docs: [] as TariffDoc[],
     previousTitle: "Previous Versions",
     previousEmpty: "This is the first published version.",
     faqTitle: "Frequently Asked Questions",
     ctaTitle: "Need a custom quote?",
     ctaDesc: "Contact our team for a tailored quote for your project.",
     ctaBtn: "Request Quote",
-    placeholder: "* Placeholder document — the official fee schedule will be published soon.",
-    faqs: [
-      { q: "Do fees include taxes?", a: "All values shown are net. Applicable taxes will be added per current legislation." },
-      { q: "Are there discounts for community projects?", a: "Yes. Projects by traditional communities or NGOs may request up to 50% reduction in registration and issuance fees." },
-      { q: "How does payment work?", a: "Fees in BRL via bank slip or transfer. For international clients, wire transfer in USD at the day's exchange rate." },
-      { q: "What's included in the registration fee?", a: "Completeness review, preliminary eligibility, public consultation publication and system registration." },
-      { q: "How often are fees updated?", a: "The fee schedule is reviewed semi-annually. Changes are communicated at least 60 days in advance." },
-    ] as FAQ[],
+    faqs: [] as FAQ[],
   },
   es: {
     seoTitle: "Tarifas de Servicio",
@@ -81,26 +63,17 @@ const i18n = {
     subtitle: "Conozca los costos asociados a nuestros servicios de certificación.",
     transparencyBadge: "Compromiso con la Transparencia",
     transparencyTitle: "Tabla de Tarifas",
-    transparencyDesc: "Green Ledger se compromete con la transparencia total de sus procesos y costos. Nuestra tabla de tarifas detalla todos los valores aplicables a los servicios de registro, validación, verificación, emisión de créditos y acreditación de VVBs.",
-    transparencyDesc2: "El documento se actualiza periódicamente y se publica en versiones controladas. Consulte a continuación la versión vigente.",
+    transparencyDesc: "Green Ledger está comprometida con la transparencia de sus procesos y costos. La tabla detallará los valores de registro, validación, verificación, emisión de créditos y acreditación de VVBs.",
+    transparencyDesc2: "La tabla oficial está en preparación y se publicará en esta página. Mientras tanto, solicite un presupuesto a nuestro equipo.",
     downloadLabel: "Acceder a Tabla de Tarifas",
-    docs: [
-      { version: "v1.0", date: "Marzo/2026", label: "Acceder a Tabla de Tarifas en Portugués (v1.0)", url: "/docs/GL-Tabela-Tarifas-v1.0.pdf" },
-    ] as TariffDoc[],
+    docs: [] as TariffDoc[],
     previousTitle: "Versiones Anteriores",
     previousEmpty: "Esta es la primera versión publicada.",
     faqTitle: "Preguntas Frecuentes",
     ctaTitle: "¿Necesita un presupuesto personalizado?",
     ctaDesc: "Contáctenos para un presupuesto a medida para su proyecto.",
     ctaBtn: "Solicitar Presupuesto",
-    placeholder: "* Documento placeholder — la tabla de tarifas oficial será publicada próximamente.",
-    faqs: [
-      { q: "¿Las tarifas incluyen impuestos?", a: "Todos los valores presentados son netos. Los impuestos aplicables se agregarán según la legislación vigente." },
-      { q: "¿Hay descuentos para proyectos comunitarios?", a: "Sí. Proyectos de comunidades tradicionales u ONGs pueden solicitar reducción de hasta 50% en tasas de registro y emisión." },
-      { q: "¿Cómo funciona el pago?", a: "Tasas en reales (BRL) vía transferencia bancaria. Para clientes internacionales, transferencia en USD al tipo de cambio del día." },
-      { q: "¿Qué incluye la tasa de registro?", a: "Análisis de completitud, elegibilidad preliminar, publicación para consulta pública y apertura en el sistema." },
-      { q: "¿Con qué frecuencia se actualizan las tarifas?", a: "La tabla de tarifas se revisa semestralmente. Los cambios se comunican con al menos 60 días de anticipación." },
-    ] as FAQ[],
+    faqs: [] as FAQ[],
   },
 };
 
@@ -158,16 +131,19 @@ const Tarifas = () => {
           </AnimatedSection>
 
           {/* Previous versions */}
+          {d.docs.length > 0 && (
           <AnimatedSection delay={0.15}>
             <div className="mt-10 pt-8 border-t border-border">
               <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">{d.previousTitle}</h3>
               <p className="text-sm text-muted-foreground italic">{d.previousEmpty}</p>
             </div>
           </AnimatedSection>
+          )}
         </div>
       </section>
 
       {/* FAQ */}
+      {d.faqs.length > 0 && (
       <section className="py-16 bg-muted/20">
         <div className="container max-w-3xl">
           <AnimatedSection>
@@ -191,6 +167,7 @@ const Tarifas = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* CTA */}
       <section className="py-16">
@@ -211,7 +188,6 @@ const Tarifas = () => {
           </AnimatedSection>
         </div>
       </section>
-      <p className="text-xs text-muted-foreground italic text-center py-8">{d.placeholder}</p>
     </div>
   );
 };
