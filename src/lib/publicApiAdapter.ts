@@ -220,6 +220,10 @@ export interface PublicMethodology {
 }
 
 export interface PublicMethodologyDetail extends PublicMethodology {
+  /** How to apply the methodology, as written on the platform. */
+  applicationProcessPt?: string;
+  /** The methodology's main document, served by the platform. */
+  document?: { title: string; viewUrl: string; downloadUrl: string };
   boundaryPt?: string;
   boundaryEn?: string;
   qaqcPt?: string;
@@ -233,7 +237,7 @@ export interface PublicMethodologyDetail extends PublicMethodology {
     id: string;
     versionNumber: string;
     revisionType: string;
-    documentUrl: string;
+    documentUrl?: string;
     documentUrlEn?: string;
     changeLog?: string;
     publishedAt?: string;
@@ -750,19 +754,48 @@ export function mapMethodology(raw: Record<string, unknown>): PublicMethodology 
   };
 }
 
-export function mapMethodologyDetail(raw: Record<string, unknown>): PublicMethodologyDetail {
+export function mapMethodologyDetail(
+  raw: Record<string, unknown>,
+  apiBase: string,
+): PublicMethodologyDetail {
   const base = mapMethodology(raw);
   const r = raw as {
     developer?: RawOrgRef;
     consultation?: RawEmbeddedConsultation | null;
+    applicability?: string;
+    applicationProcess?: string;
+    documents?: Array<{ _id: string; originalName?: string }>;
+    versions?: Array<{
+      _id: string;
+      version?: string;
+      publishedAt?: string;
+      documentId?: string | null;
+    }>;
   };
+  const fileUrl = (id: string) => `${apiBase}/public/documents/${id}/file`;
+  const main = r.documents?.[0];
   return {
     ...base,
+    eligibilityPt: r.applicability,
+    applicationProcessPt: r.applicationProcess,
+    document: main && {
+      title: main.originalName ?? "",
+      viewUrl: fileUrl(main._id),
+      downloadUrl: `${fileUrl(main._id)}?download=1`,
+    },
     updatedAt: undefined,
     developerOrganization: { ...mapOrg(r.developer), type: undefined },
     consultation: mapEmbeddedConsultation(r.consultation),
+    // Oldest first, as the platform returns them; the page shows the newest on top.
+    versions: (r.versions ?? []).map((v) => ({
+      id: v._id,
+      versionNumber: v.version ?? "",
+      revisionType: "",
+      documentUrl: v.documentId ? fileUrl(v.documentId) : undefined,
+      publishedAt: v.publishedAt,
+      createdAt: "",
+    })),
     // backlog collections (spec §4.3 / §9):
-    versions: [],
     consultations: [],
   };
 }
