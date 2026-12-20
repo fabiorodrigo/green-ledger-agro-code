@@ -35,7 +35,7 @@ const Footer = () => {
           <div>
             <h4 className="font-heading font-semibold text-sm uppercase tracking-wider mb-4 opacity-70">{t("footer.contato")}</h4>
             <ul className="space-y-2 text-sm opacity-80">
-              <li>contato@greenledger.com</li>
+              <li>contato@greenledger.com.br</li>
               <li>São Paulo, Brasil</li>
             </ul>
           </div>

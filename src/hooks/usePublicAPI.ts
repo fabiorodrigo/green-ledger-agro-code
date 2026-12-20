@@ -312,3 +312,31 @@ export async function submitConsultationComment(
     "Não foi possível enviar seu comentário. Tente novamente mais tarde.",
   );
 }
+
+export interface ContactMessage {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  honeypot?: string;
+}
+
+/**
+ * Sends the contact form. Resolves to "rate-limited" or "failed" instead of
+ * throwing, so the form can show the text in the visitor's language.
+ */
+export async function sendContactMessage(
+  body: ContactMessage,
+): Promise<"sent" | "rate-limited" | "failed"> {
+  try {
+    const res = await fetch(`${API_BASE}/public/contact`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (res.ok) return "sent";
+    return res.status === 429 ? "rate-limited" : "failed";
+  } catch {
+    return "failed";
+  }
+}
