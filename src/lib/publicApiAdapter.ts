@@ -237,6 +237,8 @@ export interface PublicMethodologyDetail extends PublicMethodology {
     id: string;
     versionNumber: string;
     revisionType: string;
+    /** PUBLISHED, DEPRECATED or WITHDRAWN; absent from older platform builds. */
+    status?: string;
     documentUrl?: string;
     documentUrlEn?: string;
     changeLog?: string;
@@ -775,6 +777,7 @@ export function mapMethodologyDetail(
     versions?: Array<{
       _id: string;
       version?: string;
+      status?: string;
       publishedAt?: string;
       documentId?: string | null;
     }>;
@@ -798,6 +801,7 @@ export function mapMethodologyDetail(
       id: v._id,
       versionNumber: v.version ?? "",
       revisionType: "",
+      status: v.status,
       documentUrl: v.documentId ? fileUrl(v.documentId) : undefined,
       publishedAt: v.publishedAt,
       createdAt: "",
@@ -805,6 +809,20 @@ export function mapMethodologyDetail(
     // backlog collections (spec §4.3 / §9):
     consultations: [],
   };
+}
+
+/**
+ * Badge of a version in the methodology's history. Only a PUBLISHED version is
+ * current; without a status (older platform builds) the newest one is.
+ */
+export function versionBadge(
+  status: string | undefined,
+  isNewest: boolean,
+): "current" | "deprecated" | "withdrawn" | null {
+  if (status === "PUBLISHED") return "current";
+  if (status === "DEPRECATED") return "deprecated";
+  if (status === "WITHDRAWN") return "withdrawn";
+  return !status && isNewest ? "current" : null;
 }
 
 // ---------------------------------------------------------------------------

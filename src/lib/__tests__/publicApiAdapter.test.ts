@@ -6,6 +6,7 @@ import {
   mapProjectDetail,
   mapMethodology,
   mapMethodologyDetail,
+  versionBadge,
   mapVvb,
   mapStatistics,
   mapConsultation,
@@ -356,8 +357,8 @@ describe("mapMethodologyDetail", () => {
         applicationProcess: "Passo 1",
         documents: [{ _id: "d2", originalName: "metodologia.pdf" }],
         versions: [
-          { _id: "m0", version: "1.0", publishedAt: "2025-01-01", documentId: null },
-          { _id: "m1", version: "2.0", publishedAt: "2026-01-01", documentId: "d2" },
+          { _id: "m0", version: "1.0", status: "DEPRECATED", publishedAt: "2025-01-01", documentId: null },
+          { _id: "m1", version: "2.0", status: "PUBLISHED", publishedAt: "2026-01-01", documentId: "d2" },
         ],
       },
       "https://api",
@@ -373,6 +374,17 @@ describe("mapMethodologyDetail", () => {
       ["1.0", undefined],
       ["2.0", "https://api/public/documents/d2/file"],
     ]);
+    expect(m.versions.map((v) => v.status)).toEqual(["DEPRECATED", "PUBLISHED"]);
+  });
+
+  it("marks only a published version as current", () => {
+    expect(versionBadge("PUBLISHED", false)).toBe("current");
+    // A withdrawn or replaced version is never current, even the newest one.
+    expect(versionBadge("WITHDRAWN", true)).toBe("withdrawn");
+    expect(versionBadge("DEPRECATED", true)).toBe("deprecated");
+    // Older platform builds send no status: keep the newest as current.
+    expect(versionBadge(undefined, true)).toBe("current");
+    expect(versionBadge(undefined, false)).toBeNull();
   });
 
   it("maps embedded consultation when present (C5)", () => {
