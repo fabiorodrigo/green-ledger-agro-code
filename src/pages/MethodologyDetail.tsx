@@ -9,6 +9,7 @@ import SEOHead from "@/components/SEOHead";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getSectorLabel, getActivityTypeLabel, getSolutionLabel, SDG_LABELS } from "@/constants/methodologyLabels";
 import { usePublicMethodologyByCode } from "@/hooks/usePublicAPI";
+import { versionBadge } from "@/lib/publicApiAdapter";
 
 const whyChoose = [
   {
@@ -543,11 +544,24 @@ const MethodologyDetail = () => {
                         </p>
                       )}
                     </div>
-                    {i === 0 && (
-                      <span className="text-xs px-2 py-0.5 bg-secondary/10 text-secondary rounded-full font-medium">
-                        {tr("Atual", "Current", "Actual")}
-                      </span>
-                    )}
+                    {(() => {
+                      const badge = versionBadge(ver.status, i === 0);
+                      if (badge === "current")
+                        return (
+                          <span className="text-xs px-2 py-0.5 bg-secondary/10 text-secondary rounded-full font-medium">
+                            {tr("Atual", "Current", "Actual")}
+                          </span>
+                        );
+                      if (badge)
+                        return (
+                          <span className="text-xs px-2 py-0.5 bg-muted text-muted-foreground rounded-full font-medium">
+                            {badge === "withdrawn"
+                              ? tr("Retirada", "Withdrawn", "Retirada")
+                              : tr("Substituída", "Superseded", "Sustituida")}
+                          </span>
+                        );
+                      return null;
+                    })()}
                     {ver.documentUrl && (
                       <a
                         href={ver.documentUrl}
